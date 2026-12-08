@@ -4,11 +4,12 @@
 <h4 align="center">TheDarkRoot tool pack — four terminal tools under one menu, for Termux &amp; Linux.</h4>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-Termux%20%7C%20Linux-0a0a0a?style=for-the-badge&logo=linux&logoColor=4ade80">
-  <img src="https://img.shields.io/badge/shell-Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white">
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge">
-  <img src="https://img.shields.io/badge/tests-22%20passing-brightgreen?style=for-the-badge">
+  <img src="https://img.shields.io/badge/tests-22%20passing-brightgreen" alt="tests">
+  <a href="https://github.com/TheDarkRoot/Tdr-Tool/releases/latest"><img src="https://img.shields.io/github/v/release/TheDarkRoot/Tdr-Tool?label=release" alt="release"></a>
+  <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="python">
+  <img src="https://img.shields.io/badge/platform-Termux%20%7C%20Linux-informational" alt="platform">
+  <img src="https://img.shields.io/badge/shell-Bash%20%7C%20Python-4EAA25?logo=gnubash&logoColor=white" alt="shell">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/TheDarkRoot/Tdr-Tool" alt="license"></a>
 </p>
 
 <p align="center">
