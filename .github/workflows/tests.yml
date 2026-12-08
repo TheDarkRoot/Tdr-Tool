@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest passlib progressbar2 bcrypt argon2-cffi
+      - name: Hasher tests
+        run: cd Hasher && python -m pytest -q
+      - name: Hashgen tests
+        run: cd Hashgen && python -m pytest -q
+      - name: Tertext tests
+        run: cd Tertext && python -m pytest -q

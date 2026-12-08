@@ -1,0 +1,9 @@
+# Force LF line endings everywhere (safe for Termux / Linux).
+# Prevents Windows editors from introducing CRLF that would break
+# shell scripts when run on Linux/Termux.
+* text=auto eol=lf
+
+# Code & scripts must always be LF
+*.sh   text eol=lf
+*.py   text eol=lf
+*.bats text eol=lf

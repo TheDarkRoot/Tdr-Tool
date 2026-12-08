@@ -4,7 +4,7 @@
 <h4 align="center">TheDarkRoot tool pack — four terminal tools under one menu, for Termux &amp; Linux.</h4>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/tests-22%20passing-brightgreen" alt="tests">
+  <a href="https://github.com/TheDarkRoot/Tdr-Tool/actions/workflows/tests.yml"><img src="https://github.com/TheDarkRoot/Tdr-Tool/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="https://github.com/TheDarkRoot/Tdr-Tool/releases/latest"><img src="https://img.shields.io/github/v/release/TheDarkRoot/Tdr-Tool?label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="python">
   <img src="https://img.shields.io/badge/platform-Termux%20%7C%20Linux-informational" alt="platform">
