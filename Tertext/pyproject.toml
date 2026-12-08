@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdr-tertext"
+dynamic = ["version"]
+description = "Tertext - find words from letters, Turkish-aware (TheDarkRoot)"
+readme = "Readme.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+authors = [{ name = "TheDarkRoot" }]
+keywords = ["anagram", "scrabble", "turkish", "wordgame", "termux"]
+
+[project.urls]
+Homepage = "https://github.com/TheDarkRoot/Tdr-Tool/tree/main/Tertext"
+
+[project.scripts]
+tdr-tertext = "Tertext:main"
+
+[tool.setuptools]
+py-modules = ["Tertext"]
+
+[tool.setuptools.dynamic]
+version = {attr = "Tertext.__version__"}

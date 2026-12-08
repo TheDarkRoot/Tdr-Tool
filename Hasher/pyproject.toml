@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdr-hasher"
+dynamic = ["version"]
+description = "Hasher - wordlist-based hash cracker (TheDarkRoot)"
+readme = "Readme.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+authors = [{ name = "TheDarkRoot" }]
+keywords = ["hash", "cracker", "security", "termux"]
+dependencies = ["passlib", "progressbar2"]
+
+[project.urls]
+Homepage = "https://github.com/TheDarkRoot/Tdr-Tool/tree/main/Hasher"
+
+[project.scripts]
+tdr-hasher = "Hasher:main"
+
+[tool.setuptools]
+py-modules = ["Hasher"]
+
+[tool.setuptools.dynamic]
+version = {attr = "Hasher.__version__"}

@@ -1,0 +1,80 @@
+# UserID site listesi - duzenleyebilirsiniz
+# Bicim (tab ile):  Ad<TAB>URL({U}=kullanici)<TAB>marker<TAB>header_gerekli(0/1)
+# marker: sayfada VARSA profil YOK demektir (yoksa -> bulundu)
+Instagram	https://www.instagram.com/{U}	The link you followed may be broken	0
+Facebook	https://www.facebook.com/{U}	not found	0
+Twitter	https://www.twitter.com/{U}	page doesn’t exist	0
+YouTube	https://www.youtube.com/{U}	Not Found	0
+GooglePlus	https://plus.google.com/+{U}/posts	HTTP/2 404	1
+Reddit	https://www.reddit.com/user/{U}	HTTP/2 404	1
+Wordpress	https://{U}.wordpress.com	Do you want to register	1
+Pinterest	https://www.pinterest.com/{U}	?show_error	1
+Github	https://www.github.com/{U}	404 Not Found	1
+Gitlab	https://www.gitlab.com/{U}	404 Not Found	1
+Tumblr	https://{U}.tumblr.com	HTTP/2 404	1
+Flickr	https://www.flickr.com/people/{U}	Not Found	1
+Steam	https://steamcommunity.com/id/{U}	The specified profile could not be found	1
+Vimeo	https://vimeo.com/{U}	404 Not Found	1
+SoundCloud	https://soundcloud.com/{U}	404 Not Found	1
+Blogger	https://{U}.blogspot.com	HTTP/2 404	1
+Disqus	https://disqus.com/{U}	404 NOT FOUND	1
+Medium	https://medium.com/@{U}	HTTP/2 404	1
+DeviantART	https://{U}.deviantart.com	HTTP/2 404	1
+VK	https://vk.com/{U}	HTTP/2 404	1
+About.me	https://about.me/{U}	HTTP/2 404	1
+Imgur	https://imgur.com/user/{U}	HTTP/2 404	1
+Flipboard	https://flipboard.com/@{U}	HTTP/2 404	1
+SlideShare	https://slideshare.net/{U}	HTTP/2 404	1
+Fotolog	https://fotolog.com/{U}	HTTP/2 404	1
+Spotify	https://open.spotify.com/user/{U}	HTTP/2 404	1
+MixCloud	https://www.mixcloud.com/{U}	error-message	1
+Scribd	https://www.scribd.com/{U}	show_404	1
+Badoo	https://www.badoo.com/en/{U}	404 Not Found	1
+Patreon	https://www.patreon.com/{U}	HTTP/2 404	1
+BitBucket	https://bitbucket.org/{U}	HTTP/2 404	1
+DailyMotion	https://www.dailymotion.com/{U}	404 Not Found	1
+Etsy	https://www.etsy.com/shop/{U}	HTTP/2 404	1
+CashMe	https://cash.me/{U}	404 Not Found	1
+Behance	https://www.behance.net/{U}	404 Not Found	1
+GoodReads	https://www.goodreads.com/{U}	404 Not Found	1
+Instructables	https://www.instructables.com/member/{U}	404 NOT FOUND	1
+Keybase	https://keybase.io/{U}	404 Not Found	1
+Kongregate	https://kongregate.com/accounts/{U}	404 Not Found	1
+LiveJournal	https://{U}.livejournal.com	404 Not Found	1
+AngelList	https://angel.co/{U}	404 Not Found	1
+Last.fm	https://last.fm/user/{U}	HTTP/2 404	1
+Dribbble	https://dribbble.com/{U}	HTTP/2 404	1
+Codecademy	https://www.codecademy.com/{U}	HTTP/2 404	1
+Gravatar	https://en.gravatar.com/{U}	HTTP/2 404	1
+Pastebin	https://pastebin.com/u/{U}	location: /index	1
+Foursquare	https://foursquare.com/{U}	404 Not Found	1
+Roblox	https://www.roblox.com/user.aspx?username={U}	404 Not Found	1
+Gumroad	https://www.gumroad.com/{U}	404 Not Found	1
+Newgrounds	https://{U}.newgrounds.com	HTTP/2 404 	1
+Wattpad	https://www.wattpad.com/user/{U}	HTTP/2 404 	1
+Canva	https://www.canva.com/{U}	HTTP/2 404 	1
+CreativeMarket	https://creativemarket.com/{U}	404eef72	1
+Trakt	https://www.trakt.tv/users/{U}	HTTP/2 404 	1
+500px	https://500px.com/{U}	404 Not Found	1
+Buzzfeed	https://buzzfeed.com/{U}	HTTP/2 404	1
+TripAdvisor	https://tripadvisor.com/members/{U}	HTTP/2 404	1
+HubPages	https://{U}.hubpages.com	HTTP/2 404	1
+Contently	https://{U}.contently.com	404 Not Found	1
+Houzz	https://houzz.com/user/{U}	an error has occurred	1
+Blip.fm	https://blip.fm/{U}	404 Not Found	1
+Wikipedia	https://www.wikipedia.org/wiki/User:{U}	HTTP/2 404	1
+HackerNews	https://news.ycombinator.com/user?id={U}	No such user	1
+CodeMentor	https://www.codementor.io/{U}	HTTP/2 404\|404 Not Found	1
+ReverbNation	https://www.reverbnation.com/{U}	HTTP/2 404\|404 Not Found	1
+Designspiration	https://www.designspiration.net/{U}	HTTP/2 404\|404 Not Found	1
+Bandcamp	https://www.bandcamp.com/{U}	HTTP/2 404\|404 Not Found	1
+ColourLovers	https://www.colourlovers.com/love/{U}	HTTP/2 404\|404 Not Found	1
+IFTTT	https://www.ifttt.com/p/{U}	HTTP/2 404\|404 Not Found	1
+Ebay	https://www.ebay.com/usr/{U}	HTTP/2 404\|404 Not Found\|eBay Profile - error	1
+Slack	https://{U}.slack.com	HTTP/2 404\|404 Not Found	1
+OkCupid	https://www.okcupid.com/profile/{U}	HTTP/2 404\|404 Not Found	1
+Trip	https://www.trip.skyscanner.com/user/{U}	HTTP/2 404\|404 Not Found\|HTTP/2 410	1
+Ello	https://ello.co/{U}	HTTP/2 404\|404 Not Found	1
+Tracky	https://tracky.com/user/{U}	profile:username	1
+Tripit	https://www.tripit.com/people/{U}#/profile/basic-info	location: https://www.tripit.com/home	1
+Basecamp	https://{U}.basecamphq.com/login	HTTP/2 404\|404 Not Found	1

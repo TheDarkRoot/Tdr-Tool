@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdr-hashgen"
+dynamic = ["version"]
+description = "Hashgen - generate 45 hash types from a string (TheDarkRoot)"
+readme = "Readme.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+authors = [{ name = "TheDarkRoot" }]
+keywords = ["hash", "generator", "security", "termux"]
+dependencies = ["passlib", "bcrypt", "argon2-cffi"]
+
+[project.urls]
+Homepage = "https://github.com/TheDarkRoot/Tdr-Tool/tree/main/Hashgen"
+
+[project.scripts]
+tdr-hashgen = "Hashgen:main"
+
+[tool.setuptools]
+py-modules = ["Hashgen"]
+
+[tool.setuptools.dynamic]
+version = {attr = "Hashgen.__version__"}
