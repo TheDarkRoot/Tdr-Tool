@@ -113,6 +113,18 @@ def find_possible_words(letters, wordlist, min_len, wildcards=0, repeat=False):
             if len(w) >= min_len and is_word_possible(w, letters, wildcards, repeat)]
 
 
+def match_pattern(word, pattern):
+    """Crossword match: '_' in pattern is any letter, other chars are fixed."""
+    if len(word) != len(pattern):
+        return False
+    return all(pc == "_" or pc == wc for wc, pc in zip(word, pattern))
+
+
+def find_by_pattern(pattern, wordlist):
+    pat = tr_lower(pattern)
+    return [w for w in wordlist if match_pattern(w, pat)]
+
+
 def load_wordlist(path):
     try:
         with open(path, encoding="utf-8-sig", errors="ignore") as f:
@@ -190,9 +202,24 @@ def run_once(letters, wordlist, min_len, by_score=False, repeat=False):
     print()
 
 
+def run_pattern(pattern, wordlist, by_score=False):
+    words = find_by_pattern(pattern, wordlist)
+    if not words:
+        print(YY + " No matching words found.\n" + W)
+        return
+    if by_score:
+        words = sorted(words, key=lambda w: (word_score(w), len(w)), reverse=True)
+    else:
+        words = sorted(words)
+    print(CC + f" {len(words)} words found:\n" + W)
+    print_columns(words, show_score=by_score)
+    print()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Tertext - find words you can make from a set of letters.")
     parser.add_argument("-l", "--letters", help="Letters (non-interactive).")
+    parser.add_argument("-p", "--pattern", help="Crossword pattern: fixed letters + '_' blanks, e.g. k_t_p")
     parser.add_argument("-m", "--min", type=int, default=3, help="Minimum word length (default 3).")
     parser.add_argument("-w", "--wordlist", default=DEFAULT_WORDLIST, help="Path to the word list.")
     parser.add_argument("-s", "--score", action="store_true", help="Sort by Scrabble score and show the score.")
@@ -208,8 +235,12 @@ def main():
     _setup_colors(enabled=(not args.no_color) and sys.stdout.isatty() and sys.platform != "win32")
 
     banner()
-    print(CC + " Tip: use '?' as a wildcard (e.g. kita?) | -s score | -r repeat\n" + W)
+    print(CC + " Tip: '?' wildcard (kita?) | -p k_t_p crossword | -s score | -r repeat\n" + W)
     wordlist = load_wordlist(args.wordlist)
+
+    if args.pattern is not None:
+        run_pattern(args.pattern, wordlist, args.score)
+        return
 
     if args.letters is not None:
         run_once(args.letters, wordlist, args.min, args.score, args.repeat)

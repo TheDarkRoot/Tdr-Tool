@@ -689,8 +689,30 @@ if [ -n "$1" ]; then
         hasher|hashgen|tertext|userid)
             run_tool_cli "$@"; exit $? ;;
         -h|--help|help)
-            echo -e "\n  Kullanim: Tdr-Tool.sh [hasher|hashgen|tertext|userid] [arac-argumanlari]"
-            echo -e "            Tdr-Tool.sh            # interaktif menu\n"
+            cat <<'HLP'
+
+  Tdr-Tool v1.2.7.0.0.1 - TheDarkRoot tool pack
+
+  Usage:
+    bash Tdr-Tool.sh                 Interactive menu
+    bash Tdr-Tool.sh <tool> [args]   Run one tool directly
+
+  Tools:
+    hasher    Hash cracker & identifier   (-I identify, -H hash, -w wordlist)
+    hashgen   Generate 45 hash types      (-s string, -I identify)
+    tertext   Word finder from letters    (-l letters, -p k_t_p pattern)
+    userid    Username search (88 sites)  (-j json, --csv)
+
+  Options:
+    -h, --help       Show this help
+    -v, --version    Show version
+
+  Each tool also runs standalone, e.g.  cd Hasher && python3 Hasher.py
+
+HLP
+            exit 0 ;;
+        -v|--version)
+            echo "Tdr-Tool v1.2.7.0.0.1"
             exit 0 ;;
     esac
 fi

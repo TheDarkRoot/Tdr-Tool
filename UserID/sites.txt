@@ -78,3 +78,14 @@ Ello	https://ello.co/{U}	HTTP/2 404\|404 Not Found	1
 Tracky	https://tracky.com/user/{U}	profile:username	1
 Tripit	https://www.tripit.com/people/{U}#/profile/basic-info	location: https://www.tripit.com/home	1
 Basecamp	https://{U}.basecamphq.com/login	HTTP/2 404\|404 Not Found	1
+PyPI	https://pypi.org/user/{U}/	HTTP/2 404	1
+npm	https://www.npmjs.com/~{U}	HTTP/2 404	1
+HackerRank	https://www.hackerrank.com/{U}	HTTP/2 404	1
+LeetCode	https://leetcode.com/{U}/	HTTP/2 404	1
+Kaggle	https://www.kaggle.com/{U}	HTTP/2 404	1
+Replit	https://replit.com/@{U}	HTTP/2 404	1
+ChessCom	https://www.chess.com/member/{U}	HTTP/2 404	1
+ProductHunt	https://www.producthunt.com/@{U}	HTTP/2 404	1
+Ko-fi	https://ko-fi.com/{U}	HTTP/2 404	1
+BuyMeACoffee	https://www.buymeacoffee.com/{U}	HTTP/2 404	1
+Giphy	https://giphy.com/{U}	HTTP/2 404	1

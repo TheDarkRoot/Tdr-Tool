@@ -134,6 +134,43 @@ ORDER = [
 ]
 
 
+def _hexish(s):
+    return bool(s) and not s.isdigit() and not s.isalpha() and s.isalnum()
+
+
+def guess_type(h):
+    """Verilen bir hash'in olasi turunu bicim/uzunluktan tahmin et.
+
+    Benzersiz esleme icin tek, belirsiz uzunluk icin birkac, taninmazsa
+    bos liste dondurur.
+    """
+    h = h.strip()
+    low = h.lower()
+    if low.startswith(("$2a$", "$2b$", "$2y$")):
+        return ["bcrypt"]
+    if low.startswith("$argon2"):
+        return ["Argon2"]
+    if h.startswith("$6$"):
+        return ["SHA512 Crypt"]
+    if h.startswith("$5$"):
+        return ["SHA256 Crypt"]
+    if h.startswith("$1$"):
+        return ["MD5 Crypt"]
+    if h.startswith("*") and len(h) == 41 and _hexish(h[1:]):
+        return ["MySQL 4.1"]
+    if _hexish(h):
+        return {
+            16: ["MySQL 3.2.3"],
+            32: ["MD5", "MD4", "Windows NT-Hash"],
+            40: ["SHA1", "RIPEMD160"],
+            56: ["SHA224"],
+            64: ["SHA256", "SHA3-256", "BLAKE2s"],
+            96: ["SHA384"],
+            128: ["SHA512", "SHA3-512", "BLAKE2b"],
+        }.get(len(h), [])
+    return []
+
+
 def compute(label, text):
     """Bir hash üret; desteklenmiyorsa açıklayıcı bir mesaj döndür."""
     try:
@@ -234,6 +271,7 @@ def main():
     )
     parser.add_argument("-s", "--string", help="String to hash (non-interactive).")
     parser.add_argument("-o", "--output", help="Save results to this file.")
+    parser.add_argument("-I", "--identify", metavar="HASH", help="Guess the type of a given hash instead of generating.")
     parser.add_argument("-i", "--info", action="store_true", help="Show info and hash list.")
     parser.add_argument("-u", "--update", action="store_true", help="Update Hashgen to the latest version.")
     parser.add_argument("--no-color", action="store_true", help="Disable colored output.")
@@ -247,6 +285,19 @@ def main():
     if args.info:
         banner()
         info()
+        return
+
+    if args.identify is not None:
+        banner()
+        h = args.identify.strip()
+        cands = guess_type(h)
+        if not cands:
+            print(RR + "[" + WW + "!" + RR + "] " + WW + h + GG + " -> unknown\n" + W)
+        elif len(cands) == 1:
+            print(BB + "[" + GG + "=" + BB + "] " + WW + h + GG + " -> " + WW + cands[0] + "\n" + W)
+        else:
+            print(BB + "[" + YY + "?" + BB + "] " + WW + h + GG + " -> " + YY
+                  + " / ".join(cands) + GG + "  (ambiguous)\n" + W)
         return
 
     banner()

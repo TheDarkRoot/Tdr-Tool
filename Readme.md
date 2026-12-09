@@ -83,6 +83,7 @@ bash Tdr-Tool.sh userid  TheDarkRoot --json
 Wordlist-based **hash cracker &amp; identifier**.
 
 - **Auto-detects** the hash type from its length/format (or force with `-t`).
+- **Identify only** (no cracking) with `-I/--identify` — prints the likely type(s).
 - Crack a single hash (`-H`) or a **file of hashes** (`-f`, one per line).
 - **Multiprocessing** cracking (`-T`, defaults to CPU count).
 - **15 supported types:** `md4 md5 sha1 sha224 sha256 sha384 sha512 ripemd160 mysql323 mysql41 mssql2000 mssql2005 nthash lmhash ntlm`
@@ -90,43 +91,48 @@ Wordlist-based **hash cracker &amp; identifier**.
 
 ```
 python3 Hasher.py -H 5f4dcc3b5aa765d61d8327deb882cf99 -w Wordlist.txt
+python3 Hasher.py -I -H 5f4dcc3b5aa765d61d8327deb882cf99   # identify type only
 python3 Hasher.py -f hashes.txt -t md5 -q        # quiet: only hash:password
 python3 Hasher.py -i                             # info + supported types
 ```
-Flags: `-H/--hash -f/--file -t/--type -w/--wordlist -T/--threads -q/--quiet -i/--info -u/--update --no-color --version`
+Flags: `-H/--hash -f/--file -t/--type -I/--identify -w/--wordlist -T/--threads -q/--quiet -i/--info -u/--update --no-color --version`
 Dependencies: `passlib`, `progressbar2`.
 
 ## 🧮 Hashgen — `v2.2.1`
 **Hash generator** — turns any string into **45 hash types** at once.
 
 - One input → MD5/SHA family, SHA-3, BLAKE2, keyed and crypt schemes, and more.
+- **Identify** a given hash's likely type with `-I/--identify <hash>`.
 - Save the full table with `-o`; self-update with `-u`.
 
 ```
 python3 Hashgen.py -s "TheDarkRoot"
+python3 Hashgen.py -I '$2b$12$...'               # guess a hash's type
 python3 Hashgen.py -s "secret" -o hashes.txt
 python3 Hashgen.py -i                            # info + full hash list
 ```
-Flags: `-s/--string -o/--output -i/--info -u/--update --no-color --version`
+Flags: `-s/--string -I/--identify -o/--output -i/--info -u/--update --no-color --version`
 Dependencies: `passlib`, `bcrypt`, `argon2-cffi`.
 
 ## 🔤 Tertext — `v2.2.2`
 **Word finder** — lists every word you can build from a set of letters.
 
 - Wildcards with `?` (e.g. `kita?`), minimum length (`-m`), repeat letters (`-r`).
+- **Crossword pattern** with `-p/--pattern` — fixed letters + `_` blanks (e.g. `k_t_p`).
 - **Scrabble scoring** with `-s` (sorts by score). **Turkish-aware** letter handling (I↔ı).
 - Bundled `wordlist.txt`; update it with `-u`.
 
 ```
 python3 Tertext.py -l "kitap"                    # interactive-free, from letters
+python3 Tertext.py -p "k_t_p"                    # crossword: 5-letter k_t_p
 python3 Tertext.py -l "kitap" -m 4 -s            # min length 4, by Scrabble score
 python3 Tertext.py                               # interactive mode
 ```
-Flags: `-l/--letters -m/--min -w/--wordlist -s/--score -r/--repeat -u/--update --no-color --version`
+Flags: `-l/--letters -p/--pattern -m/--min -w/--wordlist -s/--score -r/--repeat -u/--update --no-color --version`
 Dependencies: none (Python standard library only).
 
 ## 🔎 UserID — `v2.2.0`
-**Username OSINT** — checks a handle across **77+ sites** in parallel.
+**Username OSINT** — checks a handle across **88 sites** in parallel.
 
 - Editable site list in `sites.txt` (falls back to a built-in list if missing).
 - Export results as plain text (`-o`), **JSON** (`-j`) or **CSV** (`--csv`).
@@ -145,9 +151,9 @@ Each tool carries its own test suite.
 
 | Tool | Framework | Tests |
 |---|---|---|
-| Hasher | pytest | 9 |
-| Hashgen | pytest | 7 |
-| Tertext | pytest | 6 |
+| Hasher | pytest | 12 |
+| Hashgen | pytest | 10 |
+| Tertext | pytest | 8 |
 | UserID | bats | ✓ |
 
 ```

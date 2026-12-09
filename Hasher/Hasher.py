@@ -307,6 +307,53 @@ def detect_type(hash_str, interactive):
     sys.exit(1)
 
 
+def identify(hash_str):
+    """Return the likely hash type(s) for hash_str without cracking it.
+
+    Returns a list: one entry for a unique match, several for an ambiguous
+    length, or an empty list when the format is not recognized.
+    """
+    h = hash_str.strip()
+    n = len(h)
+    if n == LEN["mysql1323"] and _hexish(h):
+        return ["mysql1323"]
+    if n == LEN["mysql41"] and "*" in h:
+        return ["mysql41"]
+    if n == LEN["mssql2000"] and "0x0" in h:
+        return ["mssql2000"]
+    if n == LEN["mssql2005"] and "0x0" in h:
+        return ["mssql2005"]
+    if n == LEN["sha224"] and _hexish(h):
+        return ["sha224"]
+    if n == LEN["sha256"] and _hexish(h):
+        return ["sha256"]
+    if n == LEN["sha384"] and _hexish(h):
+        return ["sha384"]
+    if n == LEN["sha512"] and _hexish(h):
+        return ["sha512"]
+    if n == LEN["md"] and _hexish(h):
+        return ["md4", "md5", "nthash", "lmhash", "ntlm"]
+    if n == LEN["sha1"] and _hexish(h):
+        return ["sha1", "ripemd160"]
+    return []
+
+
+def print_identify(hash_str, quiet):
+    """Print the identify() result for a single hash."""
+    h = hash_str.strip()
+    cands = identify(h)
+    if quiet:
+        print(h + ":" + (",".join(cands) if cands else "UNKNOWN"))
+        return
+    if not cands:
+        print(RR + "[" + WW + "!" + RR + "] " + WW + h + GG + " -> unknown" + W)
+    elif len(cands) == 1:
+        print(BB + "[" + GG + "=" + BB + "] " + WW + h + GG + " -> " + WW + cands[0] + W)
+    else:
+        print(BB + "[" + YY + "?" + BB + "] " + WW + h + GG + " -> " + YY
+              + " / ".join(cands) + GG + "  (ambiguous)" + W)
+
+
 def crack(hash_str, htype, words, workers, quiet, interactive):
     """Tek bir hash'i kır. quiet=True ise yalnız 'hash:parola' / 'hash:NOT_FOUND' basar."""
     hash_str = hash_str.strip()
@@ -361,6 +408,7 @@ def main():
     parser.add_argument("-T", "--threads", type=int, default=max(1, os.cpu_count() or 1),
                         help="Worker processes for cracking (default: CPU count).")
     parser.add_argument("-q", "--quiet", action="store_true", help="Only print 'hash:password' lines.")
+    parser.add_argument("-I", "--identify", action="store_true", help="Only identify the hash type(s); don't crack.")
     parser.add_argument("-i", "--info", action="store_true", help="Show info and supported types.")
     parser.add_argument("-u", "--update", action="store_true", help="Update the bundled wordlist.")
     parser.add_argument("--no-color", action="store_true", help="Disable colored output.")
@@ -374,6 +422,32 @@ def main():
     if args.info:
         banner()
         info()
+        return
+
+    # Yalnız tür tespiti (kırma yok) — wordlist gerektirmez
+    if args.identify:
+        if not args.quiet:
+            banner()
+        if args.file:
+            try:
+                with open(args.file, encoding="utf-8", errors="ignore") as f:
+                    targets = [h.strip() for h in f if h.strip()]
+            except OSError:
+                print(RR + "[" + WW + "!" + RR + "] " + GG + "Can't read file: " + args.file + "\n" + W)
+                sys.exit(1)
+        elif args.hash:
+            targets = [args.hash.strip()]
+        else:
+            try:
+                targets = [input(YY + "[" + WW + "?" + YY + "]" + GG + " Hash: " + W).strip()]
+            except (EOFError, KeyboardInterrupt):
+                print(RR + "\n[" + WW + "!" + RR + "] " + GG + "Exiting...\n" + W)
+                return
+        for h in targets:
+            if h:
+                print_identify(h, args.quiet)
+        if not args.quiet:
+            print()
         return
 
     htype = None

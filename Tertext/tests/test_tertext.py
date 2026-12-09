@@ -30,3 +30,14 @@ def test_find_min_len():
     wl = ["ab", "abc", "abcd"]
     res = t.find_possible_words("abcd", wl, min_len=3)
     assert "abc" in res and "abcd" in res and "ab" not in res
+
+
+def test_match_pattern():
+    assert t.match_pattern("kitap", "k_t_p")
+    assert not t.match_pattern("kalem", "k_t_p")
+    assert not t.match_pattern("kita", "k_t_p")  # uzunluk farki
+
+
+def test_find_by_pattern():
+    wl = ["kitap", "katip", "masa", "kotap"]
+    assert set(t.find_by_pattern("k_t_p", wl)) == {"kitap", "katip", "kotap"}

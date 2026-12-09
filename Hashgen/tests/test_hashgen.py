@@ -47,3 +47,17 @@ def test_modern_password_hashes_roundtrip():
 def test_generate_returns_all():
     results, _ = hg.generate("test")
     assert len(results) == len(hg.ORDER)
+
+
+def test_guess_type_prefix():
+    assert hg.guess_type("$2b$12$abcdefghijklmnopqrstuv") == ["bcrypt"]
+    assert hg.guess_type("$argon2id$v=19$m=65536") == ["Argon2"]
+
+
+def test_guess_type_length():
+    assert "MD5" in hg.guess_type(hashlib.md5(b"x").hexdigest())
+    assert "SHA256" in hg.guess_type(hashlib.sha256(b"x").hexdigest())
+
+
+def test_guess_type_unknown():
+    assert hg.guess_type("zzz") == []

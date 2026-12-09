@@ -54,3 +54,18 @@ def test_crack_not_found():
     words = ["alpha", "beta"]
     tgt = hashlib.sha256(b"nope").hexdigest()
     assert h.crack_wordlist("sha256", tgt, words, workers=1, quiet=True) is None
+
+
+def test_identify_unique():
+    assert h.identify(hashlib.sha256(b"x").hexdigest()) == ["sha256"]
+    assert h.identify(hashlib.sha512(b"x").hexdigest()) == ["sha512"]
+    assert h.identify(hashlib.sha224(b"x").hexdigest()) == ["sha224"]
+
+
+def test_identify_ambiguous():
+    assert "md5" in h.identify(hashlib.md5(b"x").hexdigest())
+    assert "sha1" in h.identify(hashlib.sha1(b"x").hexdigest())
+
+
+def test_identify_unknown():
+    assert h.identify("zzz") == []
