@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://turkhackteam.org"><img src="https://raw.githubusercontent.com/TheDarkRoot/FileStore/master/Images/TheDarkRoot/Banner.png" width="250"></a></p>
 <h2 align="center"><b>Hasher 2.2.0</b></h2>
-<h4 align="center">Hasher is a Hash Cracker that has supported more than 7 types of hashes.</h4>
+<h4 align="center">Hash cracker and identifier — auto-detects and cracks 15 hash types using wordlists.</h4>
 </p>
 <p align="center"><a href="center"><a href="https://t.me/TheDarkRoot"><img src="https://raw.githubusercontent.com/TheDarkRoot/FileStore/master/Images/TheDarkRoot/Telegram.png" width="30"></a>     <a href="center"><a href="https://instagram.com/TheDarkRoot"><img src="https://raw.githubusercontent.com/TheDarkRoot/FileStore/master/Images/TheDarkRoot/Instagram.png" width="30"></a>     <a href="center"><a href="https://twitter.com/TDarkRoot"><img src="https://raw.githubusercontent.com/TheDarkRoot/FileStore/master/Images/TheDarkRoot/Twitter.png" width="30"></a>     <a href="https://github.com/TheDarkRoot/Tdr-Tool"><img src="https://raw.githubusercontent.com/TheDarkRoot/FileStore/master/Images/TheDarkRoot/Github.png" width="30"></a></p>
 </p>
@@ -13,7 +13,7 @@
 
 # Description
 
-- Hasher is a Hash Cracker that has supported more than 7 types of hashes.
+- Hash cracker and identifier — auto-detects and cracks 15 hash types using wordlists.
 - Developer of this software: **[@TheDarkRoot](https://github.com/TheDarkRoot)**
 - Official social media accounts: [@Telegram](https://t.me/TheDarkRoot) &bull; [@Instagram](https://instagram.com/TheDarkRoot) &bull; [@Twitter](https://twitter.com/TDarkRoot) &bull; [@Github](https://github.com/TheDarkRoot)
 
