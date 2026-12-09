@@ -79,23 +79,25 @@ bash Tdr-Tool.sh userid  TheDarkRoot --json
 
 # Tools
 
-## 🔓 Hasher — `v2.2.2`
+## 🔓 Hasher — `v2.3.0`
 Wordlist-based **hash cracker &amp; identifier**.
 
 - **Auto-detects** the hash type from its length/format (or force with `-t`).
 - **Identify only** (no cracking) with `-I/--identify` — prints the likely type(s).
 - Crack a single hash (`-H`) or a **file of hashes** (`-f`, one per line).
 - **Multiprocessing** cracking (`-T`, defaults to CPU count).
+- **Brute-force** mode (`-b`) with charset presets (`--charset digits/lower/upper/alpha/alnum/all` or literal chars) and `--min-len`/`--max-len`.
 - **15 supported types:** `md4 md5 sha1 sha224 sha256 sha384 sha512 ripemd160 mysql323 mysql41 mssql2000 mssql2005 nthash lmhash ntlm`
 - Bundled `Wordlist.txt`; refresh it any time with `-u`.
 
 ```
 python3 Hasher.py -H 5f4dcc3b5aa765d61d8327deb882cf99 -w Wordlist.txt
 python3 Hasher.py -I -H 5f4dcc3b5aa765d61d8327deb882cf99   # identify type only
+python3 Hasher.py -b -H <md5> -t md5 --charset digits --max-len 6   # brute-force
 python3 Hasher.py -f hashes.txt -t md5 -q        # quiet: only hash:password
 python3 Hasher.py -i                             # info + supported types
 ```
-Flags: `-H/--hash -f/--file -t/--type -I/--identify -w/--wordlist -T/--threads -q/--quiet -i/--info -u/--update --no-color --version`
+Flags: `-H/--hash -f/--file -t/--type -I/--identify -b/--brute --charset --min-len --max-len -w/--wordlist -T/--threads -q/--quiet -i/--info -u/--update --no-color --version`
 Dependencies: `passlib`, `progressbar2`.
 
 ## 🧮 Hashgen — `v2.2.1`
@@ -151,7 +153,7 @@ Each tool carries its own test suite.
 
 | Tool | Framework | Tests |
 |---|---|---|
-| Hasher | pytest | 12 |
+| Hasher | pytest | 14 |
 | Hashgen | pytest | 10 |
 | Tertext | pytest | 8 |
 | UserID | bats | ✓ |
@@ -166,7 +168,7 @@ cd Tertext && python3 -m pytest -q
 cd UserID && bats tests/userid.bats
 ```
 
-Linting (optional, dev): each Python tool ships a `ruff.toml` — run `ruff check .` in its folder.
+Linting & types (dev): each Python tool ships a `ruff.toml` (run `ruff check .`) and a `[tool.mypy]` config (run `mypy <Tool>.py`) — all three pass clean.
 
 # Updating
 

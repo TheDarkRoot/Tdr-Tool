@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Tertext v2.2.0 - Harflerden kelime ureten program
+# Tertext v2.2.2 - Word finder (Python 3)
 # Author: TheDarkRoot - https://github.com/TheDarkRoot
+
+from __future__ import annotations
 
 import argparse
 import os
@@ -15,7 +17,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_WORDLIST = "https://raw.githubusercontent.com/TheDarkRoot/Tdr-Tool/main/Tertext/wordlist.txt"
 
 
-def _default_wordlist():
+def _default_wordlist() -> str:
     """Prefer the wordlist.txt next to the script (git/Tdr-Tool); else the user data dir."""
     local = os.path.join(SCRIPT_DIR, "wordlist.txt")
     if os.path.exists(local):
@@ -27,7 +29,7 @@ def _default_wordlist():
 DEFAULT_WORDLIST = _default_wordlist()
 
 
-def update_wordlist():
+def update_wordlist() -> None:
     import urllib.request
     print(CC + " Downloading word list...\n" + W)
     try:
@@ -50,7 +52,7 @@ for _pts, _letters in {
         SCORES[_ch] = _pts
 
 
-def word_score(word):
+def word_score(word: str) -> int:
     return sum(SCORES.get(c, 0) for c in word)
 
 
@@ -62,7 +64,7 @@ def word_score(word):
 BB = YY = GG = WW = RR = CC = MM = B = Y = G = W = R = C = M = P = ""
 
 
-def _setup_colors(enabled):
+def _setup_colors(enabled: bool) -> None:
     g = globals()
     codes = {
         "BB": "34;1", "YY": "33;1", "GG": "32;1", "WW": "0;1", "RR": "31;1",
@@ -81,11 +83,11 @@ _setup_colors(False)
 # Turkish-aware lower/upper casing
 #   I -> i, İ -> i  (Python's .lower() gets this wrong for Turkish)
 # ---------------------------------------------------------------
-def tr_lower(s):
+def tr_lower(s: str) -> str:
     return s.replace("İ", "i").replace("I", "ı").lower()
 
 
-def tr_capitalize(s):
+def tr_capitalize(s: str) -> str:
     if not s:
         return s
     first = s[0].replace("i", "İ").replace("ı", "I").upper()
@@ -95,7 +97,7 @@ def tr_capitalize(s):
 # ---------------------------------------------------------------
 # Word logic
 # ---------------------------------------------------------------
-def is_word_possible(word, letters, wildcards=0, repeat=False):
+def is_word_possible(word: str, letters: str, wildcards: int = 0, repeat: bool = False) -> bool:
     if repeat:
         pool = set(letters)
         return all(c in pool for c in word)
@@ -108,24 +110,24 @@ def is_word_possible(word, letters, wildcards=0, repeat=False):
     return deficit <= wildcards
 
 
-def find_possible_words(letters, wordlist, min_len, wildcards=0, repeat=False):
+def find_possible_words(letters: str, wordlist: list[str], min_len: int, wildcards: int = 0, repeat: bool = False) -> list[str]:
     return [w for w in wordlist
             if len(w) >= min_len and is_word_possible(w, letters, wildcards, repeat)]
 
 
-def match_pattern(word, pattern):
+def match_pattern(word: str, pattern: str) -> bool:
     """Crossword match: '_' in pattern is any letter, other chars are fixed."""
     if len(word) != len(pattern):
         return False
     return all(pc == "_" or pc == wc for wc, pc in zip(word, pattern))
 
 
-def find_by_pattern(pattern, wordlist):
+def find_by_pattern(pattern: str, wordlist: list[str]) -> list[str]:
     pat = tr_lower(pattern)
     return [w for w in wordlist if match_pattern(w, pat)]
 
 
-def load_wordlist(path):
+def load_wordlist(path: str) -> list[str]:
     try:
         with open(path, encoding="utf-8-sig", errors="ignore") as f:
             # keep only alphabetic words, normalized to Turkish lower case
@@ -144,7 +146,7 @@ def load_wordlist(path):
 # ---------------------------------------------------------------
 # Output: columnar
 # ---------------------------------------------------------------
-def print_columns(words, show_score=False):
+def print_columns(words: list[str], show_score: bool = False) -> None:
     if not words:
         return
     if show_score:
@@ -164,7 +166,7 @@ def print_columns(words, show_score=False):
         print(line + W)
 
 
-def banner():
+def banner() -> None:
     print(f"\n{P} #######{YY} ##################{P} #######{YY} ####################")
     print(f"{P}    #    ###### #####          #    ###### #    # #####")
     print(f"{P}    #    #      #    #         #    #       #  #    #")
@@ -182,7 +184,7 @@ def banner():
     print(f"{GG}0{WW}{{===================================================}}0\n")
 
 
-def run_once(letters, wordlist, min_len, by_score=False, repeat=False):
+def run_once(letters: str, wordlist: list[str], min_len: int, by_score: bool = False, repeat: bool = False) -> None:
     letters = tr_lower(letters)
     wildcards = letters.count("?")
     pool = letters.replace("?", "")
@@ -202,7 +204,7 @@ def run_once(letters, wordlist, min_len, by_score=False, repeat=False):
     print()
 
 
-def run_pattern(pattern, wordlist, by_score=False):
+def run_pattern(pattern: str, wordlist: list[str], by_score: bool = False) -> None:
     words = find_by_pattern(pattern, wordlist)
     if not words:
         print(YY + " No matching words found.\n" + W)
@@ -216,7 +218,7 @@ def run_pattern(pattern, wordlist, by_score=False):
     print()
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="Tertext - find words you can make from a set of letters.")
     parser.add_argument("-l", "--letters", help="Letters (non-interactive).")
     parser.add_argument("-p", "--pattern", help="Crossword pattern: fixed letters + '_' blanks, e.g. k_t_p")

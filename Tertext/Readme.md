@@ -66,6 +66,7 @@ python3 Tertext.py
 python3 Tertext.py                 # interactive
 python3 Tertext.py -l kitap        # tek seferde bul
 python3 Tertext.py -l kita?        # joker (?) = herhangi bir harf
+python3 Tertext.py -p k_t_p        # capraz-bulmaca kalibi (_ = herhangi harf)
 python3 Tertext.py -l kitap -s     # Scrabble puanina gore sirala
 python3 Tertext.py -l abc -r       # her harf birden cok kez kullanilabilir
 python3 Tertext.py -l kitap -m 4   # minimum uzunluk

@@ -5,8 +5,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [1.2.7.0.0.1]
 - Tek depo birlesmesi: Hasher, Hashgen, Tertext ve UserID tam surumleriyle Tdr-Tool icinde (menu + standalone).
-- Yeni: Hasher `--identify` (sadece tur tespiti), Hashgen `--identify` (hash turu tahmini), Tertext `-p/--pattern` (capraz-bulmaca kalibi, orn. k_t_p), Tdr-Tool.sh `-h/--version`.
+- Yeni: Hasher `--identify` ve `--brute` (charset + min/max uzunluk), Hashgen `--identify`, Tertext `-p/--pattern` (capraz-bulmaca), Tdr-Tool.sh `-h/--version`.
 - UserID site listesi 77 -> 88 (PyPI, npm, HackerRank, LeetCode, Kaggle, Replit, Chess.com, ProductHunt, Ko-fi, BuyMeACoffee, Giphy).
+- Kalite: tum Python araclarina tam tip ipuclari + `[tool.mypy]` (mypy temiz); yeni testler (toplam 32).
 - Guncelleme/self-update URL'leri Tdr-Tool'a tasindi.
 - Temiz surum: token'siz tests workflow'u + .gitattributes (LF).
 

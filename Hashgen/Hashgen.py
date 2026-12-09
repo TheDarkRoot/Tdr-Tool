@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Hashgen v2.2.0 - Hash Generator (Python 3)
+# Hashgen v2.2.1 - Hash Generator (Python 3)
 # Author: TheDarkRoot - https://github.com/TheDarkRoot
+
+from __future__ import annotations
 
 import argparse
 import hashlib
@@ -23,7 +25,7 @@ RAW_SELF = "https://raw.githubusercontent.com/TheDarkRoot/Tdr-Tool/main/Hashgen/
 BB = YY = GG = WW = RR = CC = MM = B = Y = G = W = R = C = M = P = ""
 
 
-def _setup_colors(enabled):
+def _setup_colors(enabled: bool) -> None:
     g = globals()
     names = ["BB", "YY", "GG", "WW", "RR", "CC", "MM", "B", "Y", "G", "W", "R", "C", "M"]
     if not enabled:
@@ -44,7 +46,7 @@ def _setup_colors(enabled):
 # ---------------------------------------------------------------
 # md4: hashlib desteklemiyorsa passlib saf-python yedeği
 # ---------------------------------------------------------------
-def _md4(data):
+def _md4(data: bytes) -> str:
     try:
         h = hashlib.new("md4")
         h.update(data)
@@ -62,7 +64,7 @@ except ImportError:
     HAVE_PASSLIB = False
 
 
-def _enc(x):
+def _enc(x: str) -> bytes:
     return x.encode("utf-8")
 
 
@@ -134,11 +136,11 @@ ORDER = [
 ]
 
 
-def _hexish(s):
+def _hexish(s: str) -> bool:
     return bool(s) and not s.isdigit() and not s.isalpha() and s.isalnum()
 
 
-def guess_type(h):
+def guess_type(h: str) -> list[str]:
     """Verilen bir hash'in olasi turunu bicim/uzunluktan tahmin et.
 
     Benzersiz esleme icin tek, belirsiz uzunluk icin birkac, taninmazsa
@@ -171,11 +173,11 @@ def guess_type(h):
     return []
 
 
-def compute(label, text):
+def compute(label: str, text: str) -> str | tuple[None, str]:
     """Bir hash üret; desteklenmiyorsa açıklayıcı bir mesaj döndür."""
     try:
         if label in BUILTIN:
-            return BUILTIN[label](text)
+            return str(BUILTIN[label](text))
         scheme = PASSLIB[label]
         if not HAVE_PASSLIB:
             return None, "passlib gerekli"
@@ -184,7 +186,7 @@ def compute(label, text):
         return None, "Not Supported (" + str(e).split("\n")[0][:40] + ")"
 
 
-def banner():
+def banner() -> None:
     print(CC + "\n              Hash Generator" + GG + " " + VERSION)
     print(P + "  #      #" + WW + " #########################################")
     print(P + "  #      #   ##    ####  #    #  ####  ###### #    # ")
@@ -197,7 +199,7 @@ def banner():
     print(P + "              python3 " + os.path.basename(sys.argv[0]) + " --info\n" + W)
 
 
-def info():
+def info() -> None:
     print(GG + "\n 0{======================" + WW + " INFO " + GG + "=======================}0")
     print(GG + " |" + BB + " [" + RR + "=" + BB + "] " + WW + "Name     " + CC + ":" + WW + " Hashgen" + GG + "                              |")
     print(GG + " |" + BB + " [" + RR + "=" + BB + "] " + WW + "Code     " + CC + ":" + WW + " Python3" + GG + "                              |")
@@ -211,7 +213,7 @@ def info():
     print(W)
 
 
-def update_self():
+def update_self() -> None:
     is_linux = os.path.exists("/proc") or sys.platform.startswith("linux")
     if not is_linux:
         print(RR + "[" + WW + "!" + RR + "] " + GG + "Update feature is only for Linux/Termux.\n" + W)
@@ -229,7 +231,7 @@ def update_self():
     sys.exit()
 
 
-def generate(text):
+def generate(text: str) -> tuple[list, int]:
     """Tüm hash'leri üret; (etiket, değer, destekli_mi) listesi döndür."""
     width = max(len(x) for x in ORDER)
     results = []
@@ -243,13 +245,13 @@ def generate(text):
     return results, width
 
 
-def print_results(results, width):
+def print_results(results: list, width: int) -> None:
     for i, label, value, ok in results:
         color = W if ok else RR
         print(YY + "[" + WW + "%02d" % i + YY + "]>" + GG + label.ljust(width) + " : " + color + value + W)
 
 
-def save_results(text, results, out_path=None):
+def save_results(text: str, results: list, out_path: str | None = None) -> None:
     safe = "".join(c for c in text if c.isalnum() or c in (" ", "_", "-")).strip() or "hashgen"
     path = out_path or os.path.join(os.getcwd(), safe + ".txt")
     width = max(len(x) for _, x, _, _ in results)
@@ -264,7 +266,7 @@ def save_results(text, results, out_path=None):
         print(RR + "\n[" + WW + "!" + RR + "] Error saving file: " + str(e) + W)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         description="Hashgen - generate %d types of hashes from a string." % len(ORDER),
         add_help=True,

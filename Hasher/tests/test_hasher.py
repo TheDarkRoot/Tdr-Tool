@@ -69,3 +69,14 @@ def test_identify_ambiguous():
 
 def test_identify_unknown():
     assert h.identify("zzz") == []
+
+
+def test_resolve_charset():
+    assert h.resolve_charset("digits") == "0123456789"
+    assert h.resolve_charset("abc") == "abc"
+
+
+def test_brute_force():
+    target = hashlib.md5(b"ab").hexdigest()
+    assert h.brute_force("md5", target, "ab", 1, 2) == "ab"
+    assert h.brute_force("md5", target, "xy", 1, 2) is None

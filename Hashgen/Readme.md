@@ -48,6 +48,7 @@ The author of this project is not responsible for any possible harm caused by th
 ```
 python3 Hashgen.py                 # interactive
 python3 Hashgen.py -s "mypassword" # hash a string directly
+python3 Hashgen.py -I '$2b$12$...' # guess a given hash's type
 python3 Hashgen.py -s "x" -o out.txt
 python3 Hashgen.py --info          # list all hash types
 python3 Hashgen.py --help

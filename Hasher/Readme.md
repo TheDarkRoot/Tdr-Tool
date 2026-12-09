@@ -83,6 +83,8 @@ python3 Hasher.py
 python3 Hasher.py                          # interactive
 python3 Hasher.py -H <hash>                # auto-detect type and crack
 python3 Hasher.py -H <hash> -t md5         # specify type
+python3 Hasher.py -I -H <hash>             # identify type only (no crack)
+python3 Hasher.py -b -H <hash> -t md5 --charset digits --max-len 6   # brute-force
 python3 Hasher.py -H <hash> -t sha256 -w mylist.txt   # custom wordlist
 python3 Hasher.py -H <hash> -t sha256 -T 8 # use 8 worker processes (faster)
 python3 Hasher.py -f hashes.txt -t md5 -q  # crack many hashes, quiet (hash:password)

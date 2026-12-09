@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Hasher v2.2.1 - Hash Cracker (Python 3)
+# Hasher v2.3.0 - Hash Cracker (Python 3)
 # Author: TheDarkRoot - https://github.com/TheDarkRoot
+
+from __future__ import annotations
 
 import argparse
 import binascii
 import hashlib
+import itertools
 import multiprocessing as mp
 import os
 import random
+import string
 import sys
 import time
 import urllib.parse
 import urllib.request
+from collections.abc import Iterable
 
-__version__ = "2.2.2"
+__version__ = "2.3.0"
 VERSION = "v" + __version__
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_WORDLIST = "https://raw.githubusercontent.com/TheDarkRoot/Tdr-Tool/main/Hasher/Wordlist.txt"
 
 
-def _default_wordlist():
+def _default_wordlist() -> str:
     """Önce betik yanındaki (git/Tdr-Tool) Wordlist.txt; yoksa kullanıcı veri dizini
     (pip ile kurulduğunda site-packages yazılabilir olmayabilir)."""
     local = os.path.join(SCRIPT_DIR, "Wordlist.txt")
@@ -41,7 +46,7 @@ DEFAULT_WORDLIST = _default_wordlist()
 BB = YY = GG = WW = RR = CC = MM = B = Y = G = W = R = C = M = P = ""
 
 
-def _setup_colors(enabled):
+def _setup_colors(enabled: bool) -> None:
     g = globals()
     codes = {
         "BB": "34;1", "YY": "33;1", "GG": "32;1", "WW": "0;1", "RR": "31;1",
@@ -56,7 +61,7 @@ def _setup_colors(enabled):
 _setup_colors(False)
 
 
-def _md4(data):
+def _md4(data: bytes) -> bytes:
     try:
         h = hashlib.new("md4")
         h.update(data)
@@ -100,7 +105,7 @@ TYPE_ALIASES = {
 }
 
 
-def require_passlib(htype):
+def require_passlib(htype: str) -> None:
     if htype in PASSLIB_TYPES and not HAVE_PASSLIB:
         print(RR + "\n[" + WW + "!" + RR + "] " + GG + "This hash type needs 'passlib'. Install:  pip install passlib\n" + W)
         sys.exit(1)
@@ -109,7 +114,7 @@ def require_passlib(htype):
 # ---------------------------------------------------------------
 # Hash hesaplama
 # ---------------------------------------------------------------
-def digest_line(htype, line):
+def digest_line(htype: str, line: str) -> str:
     data = line.encode("utf-8", "ignore")
     if htype == "mysql1323":
         return m20.hash(line)
@@ -132,7 +137,7 @@ def digest_line(htype, line):
     return h.hexdigest()
 
 
-def _norm(htype, hash_str):
+def _norm(htype: str, hash_str: str) -> str:
     if htype in ("mysql1323", "ntlm"):
         return hash_str.lower()
     if htype in ("mysql41", "mssql2000", "mssql2005", "nthash", "lmhash"):
@@ -140,8 +145,46 @@ def _norm(htype, hash_str):
     return hash_str.lower()
 
 
+# Brute-force karakter kumeleri
+CHARSETS = {
+    "digits": string.digits,
+    "lower": string.ascii_lowercase,
+    "upper": string.ascii_uppercase,
+    "alpha": string.ascii_letters,
+    "alnum": string.ascii_letters + string.digits,
+    "all": string.ascii_letters + string.digits + string.punctuation,
+}
+# Tuzlu turler deterministik olmadigindan brute-force ile karsilastirilamaz
+BRUTE_UNSUPPORTED = {"mssql2000", "mssql2005"}
+
+
+def resolve_charset(spec: str) -> str:
+    """Onceden tanimli kume adi ya da birebir karakter dizisi dondur."""
+    return CHARSETS.get(spec, spec)
+
+
+def brute_force(htype: str, hash_str: str, charset: str, min_len: int, max_len: int, quiet: bool = False) -> str | None:
+    """charset uzerinden min_len..max_len uzunluklu adaylari deneyerek kir."""
+    target = _norm(htype, hash_str)
+    for length in range(min_len, max_len + 1):
+        if not quiet:
+            print(BB + "[" + WW + "*" + BB + "] " + GG + "Length " + WW + str(length)
+                  + GG + " (" + str(len(charset) ** length) + " combos)..." + W)
+        for combo in itertools.product(charset, repeat=length):
+            cand = "".join(combo)
+            try:
+                if digest_line(htype, cand) == target:
+                    return cand
+            except Exception as e:
+                if not quiet:
+                    print(RR + "[" + WW + "!" + RR + "] " + GG + "Algorithm '" + htype
+                          + "' not available: " + str(e) + "\n" + W)
+                sys.exit(1)
+    return None
+
+
 # Çok çekirdekli kırma için işçi (modül düzeyi: picklable)
-def _chunk_worker(args):
+def _chunk_worker(args: tuple) -> str | None:
     htype, target, chunk = args
     try:
         for line in chunk:
@@ -152,7 +195,7 @@ def _chunk_worker(args):
     return None
 
 
-def load_words(path):
+def load_words(path: str) -> list[str] | None:
     try:
         with open(path, encoding="utf-8", errors="ignore") as f:
             return [w.strip() for w in f if w.strip()]
@@ -160,7 +203,7 @@ def load_words(path):
         return None
 
 
-def crack_wordlist(htype, hash_str, words, workers=1, quiet=False):
+def crack_wordlist(htype: str, hash_str: str, words: list[str], workers: int = 1, quiet: bool = False) -> str | None:
     """Bulunan parolayı döndürür ya da None. Sonucu çağıran bastırır."""
     require_passlib(htype)
     target = _norm(htype, hash_str)
@@ -188,7 +231,7 @@ def crack_wordlist(htype, hash_str, words, workers=1, quiet=False):
         else:
             if HAVE_PROGRESSBAR and sys.stdout.isatty() and not quiet:
                 try:
-                    it = progressbar.ProgressBar(max_value=total)(words)
+                    it: Iterable[str] = progressbar.ProgressBar(max_value=total)(words)  # type: ignore[assignment]
                 except Exception:
                     it = words
             else:
@@ -211,7 +254,7 @@ def crack_wordlist(htype, hash_str, words, workers=1, quiet=False):
 # ---------------------------------------------------------------
 # Banner / Info / yardımcılar
 # ---------------------------------------------------------------
-def banner():
+def banner() -> None:
     print(CC + "\n              Hash Cracker" + GG + " " + VERSION)
     print(P + "  #      #" + WW + " ##################################")
     print(P + "  #      #   ##    ####  #    # ###### #####  ")
@@ -224,7 +267,7 @@ def banner():
     print(P + "            python3 " + os.path.basename(sys.argv[0]) + " --info\n" + W)
 
 
-def info():
+def info() -> None:
     print(GG + "\n 0{======================" + WW + " INFO " + GG + "=======================}0")
     print(GG + " |" + YY + " [" + CC + "=" + YY + "] " + WW + "Name     " + CC + ":" + WW + " Hasher" + GG + "                               |")
     print(GG + " |" + YY + " [" + CC + "=" + YY + "] " + WW + "Code     " + CC + ":" + WW + " Python3" + GG + "                              |")
@@ -236,7 +279,7 @@ def info():
     print(CC + "   ripemd160 mysql323 mysql41 mssql2000 mssql2005 nthash lmhash ntlm\n" + W)
 
 
-def update_wordlist():
+def update_wordlist() -> None:
     print(YY + "\n[" + WW + "~" + YY + "]" + GG + " Updating wordlist...\n" + W)
     try:
         with urllib.request.urlopen(RAW_WORDLIST, timeout=20) as resp:
@@ -250,7 +293,7 @@ def update_wordlist():
     sys.exit()
 
 
-def online_md5(hash_str):
+def online_md5(hash_str: str) -> str | None:
     try:
         req = urllib.request.Request(
             "https://www.nitrxgen.net/md5db/" + hash_str,
@@ -263,11 +306,11 @@ def online_md5(hash_str):
         return None
 
 
-def _hexish(s):
+def _hexish(s: str) -> bool:
     return not s.isdigit() and not s.isalpha() and s.isalnum()
 
 
-def detect_type(hash_str, interactive):
+def detect_type(hash_str: str, interactive: bool) -> str | None:
     n = len(hash_str)
     if n == LEN["mysql1323"] and _hexish(hash_str):
         return "mysql1323"
@@ -307,7 +350,7 @@ def detect_type(hash_str, interactive):
     sys.exit(1)
 
 
-def identify(hash_str):
+def identify(hash_str: str) -> list[str]:
     """Return the likely hash type(s) for hash_str without cracking it.
 
     Returns a list: one entry for a unique match, several for an ambiguous
@@ -338,7 +381,7 @@ def identify(hash_str):
     return []
 
 
-def print_identify(hash_str, quiet):
+def print_identify(hash_str: str, quiet: bool) -> None:
     """Print the identify() result for a single hash."""
     h = hash_str.strip()
     cands = identify(h)
@@ -354,7 +397,7 @@ def print_identify(hash_str, quiet):
               + " / ".join(cands) + GG + "  (ambiguous)" + W)
 
 
-def crack(hash_str, htype, words, workers, quiet, interactive):
+def crack(hash_str: str, htype: str | None, words: list[str], workers: int, quiet: bool, interactive: bool) -> str | None:
     """Tek bir hash'i kır. quiet=True ise yalnız 'hash:parola' / 'hash:NOT_FOUND' basar."""
     hash_str = hash_str.strip()
     ht = htype
@@ -399,7 +442,7 @@ def crack(hash_str, htype, words, workers, quiet, interactive):
     return found
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="Hasher - wordlist-based hash cracker.")
     parser.add_argument("-H", "--hash", help="Hash to crack (non-interactive).")
     parser.add_argument("-f", "--file", help="File with one hash per line (crack each).")
@@ -409,6 +452,11 @@ def main():
                         help="Worker processes for cracking (default: CPU count).")
     parser.add_argument("-q", "--quiet", action="store_true", help="Only print 'hash:password' lines.")
     parser.add_argument("-I", "--identify", action="store_true", help="Only identify the hash type(s); don't crack.")
+    parser.add_argument("-b", "--brute", action="store_true", help="Brute-force instead of a wordlist (needs -t for ambiguous hashes).")
+    parser.add_argument("--charset", default="lower",
+                        help="Brute-force charset: a preset (digits/lower/upper/alpha/alnum/all) or literal characters. Default: lower.")
+    parser.add_argument("--min-len", type=int, default=1, help="Brute-force minimum length (default 1).")
+    parser.add_argument("--max-len", type=int, default=4, help="Brute-force maximum length (default 4).")
     parser.add_argument("-i", "--info", action="store_true", help="Show info and supported types.")
     parser.add_argument("-u", "--update", action="store_true", help="Update the bundled wordlist.")
     parser.add_argument("--no-color", action="store_true", help="Disable colored output.")
@@ -459,6 +507,68 @@ def main():
         htype = TYPE_ALIASES[key]
 
     workers = max(1, args.threads)
+
+    # Brute-force modu (wordlist gerektirmez)
+    if args.brute:
+        if not args.quiet:
+            banner()
+        charset = resolve_charset(args.charset)
+        if not charset:
+            print(RR + "[" + WW + "!" + RR + "] " + GG + "Empty charset.\n" + W)
+            sys.exit(1)
+        if args.min_len < 1 or args.max_len < args.min_len:
+            print(RR + "[" + WW + "!" + RR + "] " + GG + "Invalid length range.\n" + W)
+            sys.exit(1)
+
+        if args.file:
+            try:
+                with open(args.file, encoding="utf-8", errors="ignore") as f:
+                    targets = [h.strip() for h in f if h.strip()]
+            except OSError:
+                print(RR + "[" + WW + "!" + RR + "] " + GG + "Can't read file: " + args.file + "\n" + W)
+                sys.exit(1)
+        elif args.hash:
+            targets = [args.hash.strip()]
+        else:
+            try:
+                targets = [input(YY + "[" + WW + "?" + YY + "]" + GG + " Hash: " + W).strip()]
+            except (EOFError, KeyboardInterrupt):
+                print(RR + "\n[" + WW + "!" + RR + "] " + GG + "Exiting...\n" + W)
+                return
+
+        for hv in targets:
+            if not hv:
+                continue
+            ht = htype or detect_type(hv, interactive=False)
+            if ht is None:
+                if args.quiet:
+                    print(hv + ":UNKNOWN_TYPE")
+                else:
+                    print(RR + "[" + WW + "!" + RR + "] " + GG + "Can't detect type for " + WW + hv + GG + "; use -t.\n" + W)
+                continue
+            if ht in BRUTE_UNSUPPORTED:
+                if args.quiet:
+                    print(hv + ":UNSUPPORTED")
+                else:
+                    print(RR + "[" + WW + "!" + RR + "] " + GG + "Brute-force not supported for salted type '" + ht + "'.\n" + W)
+                continue
+            if not args.quiet:
+                print(BB + "[" + RR + "=" + BB + "] " + GG + "Hash type: " + WW + ht + W)
+                print(BB + "[" + WW + "*" + BB + "] " + GG + "Brute-force charset=" + WW + str(len(charset))
+                      + GG + " len=" + WW + str(args.min_len) + "-" + str(args.max_len) + GG + "...\n" + W)
+            start = time.time()
+            found = brute_force(ht, hv, charset, args.min_len, args.max_len, args.quiet)
+            elapsed = time.time() - start
+            if args.quiet:
+                print(hv + ":" + (found if found else "NOT_FOUND"))
+            elif found:
+                print(GG + "\n[" + WW + "=" + GG + "] Password found:")
+                print(BB + "[" + GG + "*" + BB + "] " + WW + hv + GG + " }==> " + WW + found + W)
+                print(GG + "[" + WW + "i" + GG + "] in %.2fs\n" % elapsed + W)
+            else:
+                print(RR + "\n[" + WW + "!" + RR + "] " + GG + "Not found (len %d-%d) in %.2fs\n"
+                      % (args.min_len, args.max_len, elapsed) + W)
+        return
 
     if not args.quiet:
         banner()

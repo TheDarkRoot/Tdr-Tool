@@ -23,10 +23,15 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest passlib progressbar2 bcrypt argon2-cffi
+          pip install pytest mypy passlib progressbar2 bcrypt argon2-cffi
       - name: Hasher tests
         run: cd Hasher && python -m pytest -q
       - name: Hashgen tests
         run: cd Hashgen && python -m pytest -q
       - name: Tertext tests
         run: cd Tertext && python -m pytest -q
+      - name: Type-check (mypy)
+        run: |
+          cd Hasher && python -m mypy Hasher.py && cd ..
+          cd Hashgen && python -m mypy Hashgen.py && cd ..
+          cd Tertext && python -m mypy Tertext.py && cd ..
